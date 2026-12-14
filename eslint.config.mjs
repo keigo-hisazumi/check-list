@@ -17,4 +17,9 @@ export default tseslint.config(
     files: ['*.config.{js,mjs}'],
     languageOptions: { globals: globals.node },
   },
+  {
+    // metro.config.js など、Expo の設定ファイルは CommonJS で書く
+    files: ['*.config.js'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
 )
