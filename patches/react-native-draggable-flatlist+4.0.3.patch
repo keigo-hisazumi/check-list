@@ -1,0 +1,44 @@
+diff --git a/node_modules/react-native-draggable-flatlist/lib/module/components/DraggableFlatList.js b/node_modules/react-native-draggable-flatlist/lib/module/components/DraggableFlatList.js
+index 80185d0..360d6d8 100644
+--- a/node_modules/react-native-draggable-flatlist/lib/module/components/DraggableFlatList.js
++++ b/node_modules/react-native-draggable-flatlist/lib/module/components/DraggableFlatList.js
+@@ -74,9 +74,14 @@ function DraggableFlatListInner(props) {
+   if (dataHasChanged) {
+     // When data changes make sure `activeKey` is nulled out in the same render pass
+     activeKey = null;
+-    InteractionManager.runAfterInteractions(() => {
+-      reset();
+-    });
++    // react-native-web 0.22 では InteractionManager が無くなったので、無ければ setTimeout で後回しにする
++    if (InteractionManager) {
++      InteractionManager.runAfterInteractions(() => {
++        reset();
++      });
++    } else {
++      setTimeout(reset, 0);
++    }
+   }
+ 
+   useEffect(() => {
+diff --git a/node_modules/react-native-draggable-flatlist/src/components/DraggableFlatList.tsx b/node_modules/react-native-draggable-flatlist/src/components/DraggableFlatList.tsx
+index 7c88afc..b66ca05 100644
+--- a/node_modules/react-native-draggable-flatlist/src/components/DraggableFlatList.tsx
++++ b/node_modules/react-native-draggable-flatlist/src/components/DraggableFlatList.tsx
+@@ -119,9 +119,14 @@ function DraggableFlatListInner<T>(props: DraggableFlatListProps<T>) {
+   if (dataHasChanged) {
+     // When data changes make sure `activeKey` is nulled out in the same render pass
+     activeKey = null;
+-    InteractionManager.runAfterInteractions(() => {
+-      reset();
+-    });
++    // react-native-web 0.22 では InteractionManager が無くなったので、無ければ setTimeout で後回しにする
++    if (InteractionManager) {
++      InteractionManager.runAfterInteractions(() => {
++        reset();
++      });
++    } else {
++      setTimeout(reset, 0);
++    }
+   }
+ 
+   useEffect(() => {

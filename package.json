@@ -14,7 +14,8 @@
     "icons": "pwa-assets-generator",
     "prebuild": "npm run icons",
     "prestart": "npm run icons",
-    "preweb": "npm run icons"
+    "preweb": "npm run icons",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@expo/metro-runtime": "~59.0.3",
@@ -44,6 +45,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "patch-package": "^8.0.1",
     "sharp": "^0.35.6",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0"
