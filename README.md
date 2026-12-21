@@ -35,7 +35,7 @@
 - React / React Native
 - Expo（Expo Router、Web 版は react-native-web）
 - Firebase（Authentication / Firestore）
-- react-native-draggable-flatlist（項目の並び替え）
+- react-native-draggable-flatlist（項目の並び替え。react-native-web 0.22 で動くよう `patches/` でパッチを当てている）
 - ESLint
 - GitHub Pages（Web 版のホスティング）
 
@@ -49,7 +49,7 @@
 ### コマンド
 
 ```bash
-npm ci                # 依存関係のインストール
+npm ci                # 依存関係のインストール（postinstall で patches/ のパッチも当てる）
 npm run start         # Expo の開発サーバーを起動
 npm run web           # Web 版で起動
 npm run android       # Android で起動
@@ -71,6 +71,7 @@ src/
   hooks/            認証・チェックリスト・設定同期のフック
   firebase/         Firebase の初期化と Firestore の読み書き
 public/             Web App Manifest・アイコン・favicon
+patches/            依存パッケージへのパッチ（patch-package。npm ci のときに当たる）
 app.json            Expo の設定（Web 版のベースパス `/check-list` を含む）
 ```
 
